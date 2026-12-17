@@ -1,0 +1,2 @@
+# Auditor architecture
+Stages: repo validation → secrets/workflow → dependencies/SBOM → static C++ (CodeQL/Cppcheck/Clang-Tidy/CSA) → consolidation (normalize/dedupe/baseline/suppressions) → build → runtime (ASan/UBSan/TSan/tests/fuzz) → malware (ClamAV/YARA, heuristic only) → performance → gates. Local layer = audit/scripts (stdlib). Compilation database from real CMake+Ninja build with CMAKE_EXPORT_COMPILE_COMMANDS=ON; incomplete DB = partially_completed, never fabricated.

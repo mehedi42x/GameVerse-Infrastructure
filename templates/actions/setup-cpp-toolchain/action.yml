@@ -1,0 +1,7 @@
+name: setup-cpp-toolchain
+description: Configure C++20 CMake build + compile_commands.json
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && cmake --build native/build -j

@@ -1,0 +1,11 @@
+version: 1
+retention:
+  full_reports_days: 90
+  sarif_days: 90
+  html_days: 90
+  crash_reproductions_days: 180
+  fuzz_corpus_days: 365
+  benchmark_results_days: 365
+  sbom_days: 365
+  build_artifacts_days: 14
+note: Enforced via actions/upload-artifact retention-days in audit workflows.

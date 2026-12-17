@@ -1,0 +1,4 @@
+version: 1
+policy: wasm-policy
+description: Developer modules may import only gv_* SDK host functions; no WASI/filesystem/network/process; memory budget 256 pages initial; fuel/timeout enforced by runtime sandbox.
+blocking_min_severity: high

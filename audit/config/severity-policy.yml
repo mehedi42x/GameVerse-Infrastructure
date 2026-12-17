@@ -1,0 +1,9 @@
+version: 1
+severities:
+  - info
+  - low
+  - medium
+  - high
+  - critical
+mapping_note: Analyzer severities normalize via audit_lib.SEV_ALIASES; final gate behavior is central, never per-analyzer.
+blocking_min_severity: high

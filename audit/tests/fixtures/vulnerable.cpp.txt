@@ -1,0 +1,7 @@
+// Fixture only (.txt so it is never compiled). Fake values only.
+#include <cstring>
+#include <cstdlib>
+void bad(char* dst, const char* src) { strcpy(dst, src); }
+void shell() { system("echo hi"); }
+void* alloc() { return malloc(64); }
+const char* api_key = "FAKEEXAMPLEKEY1234567890";

@@ -1,0 +1,4 @@
+version: 1
+policy: concurrency
+description: Thread creation is review-flagged; TSan where supported; shared engine state must document synchronization.
+blocking_min_severity: high

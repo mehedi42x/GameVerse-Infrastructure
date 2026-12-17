@@ -1,0 +1,19 @@
+version: 1
+gates:
+  - secret_exposure
+  - critical_security
+  - high_security
+  - memory_safety
+  - dependency
+  - wasm
+  - malware
+  - build
+  - unit_test
+  - fuzz
+  - performance
+  - static_analysis
+max_new_blocking_findings: 0
+baseline_findings_block: false
+suppressions_must_expire: true
+skipped_required_job_is_pass: false
+release_requires_no_incomplete: true

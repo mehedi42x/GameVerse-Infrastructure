@@ -1,0 +1,5 @@
+version: 1
+area: wasm
+description: GV-WASM-001..005 (magic/version, gv_* import allowlist, memory budget, malformed modules) + GV-ARC archive rules.
+each_rule_has: [id, severity, explanation, detection, fixture, remediation, false_positive_guidance]
+fixtures: audit/tests/fixtures/

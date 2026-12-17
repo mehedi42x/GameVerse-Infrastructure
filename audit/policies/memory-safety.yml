@@ -1,0 +1,4 @@
+version: 1
+policy: memory-safety
+description: ASan+UBSan in security.yml/audit-nightly; memcpy/manual-delete are review findings; bounds helpers in native/engine/include/gv/bounds.hpp are the approved pattern.
+blocking_min_severity: high

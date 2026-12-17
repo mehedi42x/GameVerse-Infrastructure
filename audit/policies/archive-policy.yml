@@ -1,0 +1,4 @@
+version: 1
+policy: archive-policy
+description: Game archives: no traversal, absolute paths, symlinks to outside, or native executables (exe/dll/so/apk/sh).
+blocking_min_severity: high

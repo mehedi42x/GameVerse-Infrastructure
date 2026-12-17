@@ -1,0 +1,4 @@
+version: 1
+policy: workflow-security
+description: Least-privilege permissions; no pull_request_target with untrusted code; no write-all; pin actions; no curl-pipe-shell; untrusted event text via env only.
+blocking_min_severity: high

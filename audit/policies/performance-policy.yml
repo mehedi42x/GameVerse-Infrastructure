@@ -1,0 +1,4 @@
+version: 1
+policy: performance-policy
+description: Benchmark regression tolerance 10 percent; noisy small variations warn, not fail; hardware/compiler metadata recorded; never compare unlike hardware.
+blocking_min_severity: high

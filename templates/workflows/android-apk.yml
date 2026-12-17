@@ -1,0 +1,156 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "apps/android/**"
+      - ".github/workflows/android-apk.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install Capacitor dependencies
+        working-directory: apps/android
+        run: npm install
+
+      - name: Generate Android project if missing
+        working-directory: apps/android
+        run: |
+          if [ ! -f android/gradlew ]; then
+            # Repo ships a partial android/ folder (manifest/activity/res only,
+            # no Gradle project). Regenerate a complete one with Capacitor.
+            rm -rf android
+            npx cap add android
+          fi
+
+      - name: Cache Gradle dependencies (avoid Maven Central rate limits)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('apps/android/android/**/*.gradle*', 'apps/android/package.json') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Patch AndroidManifest (permissions + portrait; gameplay rotates to landscape in-app)
+        working-directory: apps/android
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          for perm in ("android.permission.INTERNET", "android.permission.RECORD_AUDIO", "android.permission.MODIFY_AUDIO_SETTINGS"):
+              if perm not in s:
+                  s = s.replace(
+                      "<application",
+                      f'<uses-permission android:name="{perm}" />\n    <application',
+                      1,
+                  )
+          if "screenOrientation" not in s:
+              s = s.replace(
+                  'android:exported="true"',
+                  'android:exported="true"\n            android:screenOrientation="portrait"',
+                  1,
+              )
+          # Rotation (portrait menus <-> landscape gameplay) must not restart
+          # the activity / reload the WebView.
+          import re
+          m = re.search(r'android:configChanges="([^"]*)"', s)
+          needed = ["orientation", "screenSize", "keyboardHidden"]
+          if m:
+              have = [v for v in m.group(1).split("|") if v]
+              for v in needed:
+                  if v not in have:
+                      have.append(v)
+              s = s[:m.start(1)] + "|".join(have) + s[m.end(1):]
+          else:
+              s = s.replace(
+                  'android:exported="true"',
+                  'android:exported="true"\n            android:configChanges="orientation|screenSize|keyboardHidden"',
+                  1,
+              )
+          # Deep links: gameverse://game/<id> shared links open that game.
+          if 'android:scheme="gameverse"' not in s:
+              intent = (
+                  "            <intent-filter>\n"
+                  '                <action android:name="android.intent.action.VIEW" />\n'
+                  '                <category android:name="android.intent.category.DEFAULT" />\n'
+                  '                <category android:name="android.intent.category.BROWSABLE" />\n'
+                  '                <data android:scheme="gameverse" />\n'
+                  "            </intent-filter>\n"
+              )
+              s = s.replace("        </activity>", intent + "        </activity>", 1)
+          # Security: no backup of tokens/saves, no cleartext, deep link host-locked.
+          s = re.sub(r'android:allowBackup="[^"]*"', 'android:allowBackup="false"', s)
+          if 'allowBackup' not in s: s=s.replace('<application','<application android:allowBackup="false"',1)
+          s = re.sub(r'android:usesCleartextTraffic="[^"]*"', 'android:usesCleartextTraffic="false"', s)
+          if 'usesCleartextTraffic' not in s: s=s.replace('<application','<application android:usesCleartextTraffic="false"',1)
+          s=s.replace('<data android:scheme="gameverse" />','<data android:scheme="gameverse" android:host="game" />')
+          assert 'allowBackup="false"' in s and 'usesCleartextTraffic="false"' in s
+          p.write_text(s)
+          print(p.read_text())
+          PY
+
+      - name: Generate launcher icons + splash from brand assets
+        working-directory: apps/android
+        run: npx -y @capacitor/assets@3.0.5 generate --android
+
+      - name: Sync web assets
+        working-directory: apps/android
+        run: npx cap sync android
+
+      - name: Bump versionCode per build (update must apply + be visible)
+        working-directory: apps/android
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re
+          p = pathlib.Path("android/app/build.gradle")
+          s = p.read_text()
+          n = os.environ["RUN_NUMBER"]
+          s = re.sub(r"versionCode\s+\d+", f"versionCode {n}", s)
+          s = re.sub(r'versionName\s+"[^"]*"', f'versionName "0.1.{n}"', s)
+          p.write_text(s)
+          print([l.strip() for l in s.splitlines() if "version" in l])
+          PY
+
+      - name: Build debug APK
+        working-directory: apps/android/android
+        run: ./gradlew assembleDebug
+
+      - name: Collect APK
+        run: cp apps/android/android/app/build/outputs/apk/debug/app-debug.apk GameVerse-debug.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GameVerse-debug-apk
+          path: GameVerse-debug.apk
+
+      - name: Publish to apk-latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view apk-latest >/dev/null 2>&1 || \
+            gh release create apk-latest \
+              --title "GameVerse Android APK (latest debug build)" \
+              --notes "Latest GameVerse debug APK, built automatically from main. Android may ask you to allow installing from your browser."
+          gh release upload apk-latest GameVerse-debug.apk --clobber

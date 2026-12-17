@@ -1,0 +1,5 @@
+version: 1
+area: cpp
+description: GV-CPP-001..010 in audit_lib.CPP_RULES (unsafe C fns, shell, malloc, casts, memcpy review, goto, manual delete, threads, file access).
+each_rule_has: [id, severity, explanation, detection, fixture, remediation, false_positive_guidance]
+fixtures: audit/tests/fixtures/

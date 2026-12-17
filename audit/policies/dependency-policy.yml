@@ -1,0 +1,4 @@
+version: 1
+policy: dependency-policy
+description: npm audit high+ gates; OSV/Trivy in CI; SBOM generated per audit; GPL tools run as separate processes only, never linked into GameVerse binaries without legal review.
+blocking_min_severity: high

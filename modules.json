@@ -1,0 +1,61 @@
+{
+  "compatibleWith": {
+    "GameVerse-Android": "templates/workflows/android-*.yml, kotlin.yml",
+    "GameVerse-Backend": "staging/production runbooks; auditor dispatch",
+    "GameVerse-Engine": "cpp/security/audit workflow templates",
+    "GameVerse-SDK": "audit + package verification tooling",
+    "GameVerse-Web": "templates/workflows/ci.yml (website build)"
+  },
+  "extractedFrom": "Gameverse (monorepo) 2026-12-17",
+  "modules": [
+    {
+      "dependsOn": [],
+      "name": "workflow-templates",
+      "path": "templates/workflows/",
+      "version": "0.1.0"
+    },
+    {
+      "dependsOn": [
+        "workflow-templates"
+      ],
+      "name": "action-templates",
+      "path": "templates/actions/",
+      "version": "0.1.0"
+    },
+    {
+      "dependsOn": [],
+      "name": "audit",
+      "path": "audit/",
+      "version": "0.1.0"
+    },
+    {
+      "dependsOn": [],
+      "name": "benchmarks",
+      "path": "benchmarks/",
+      "version": "0.1.0"
+    },
+    {
+      "dependsOn": [],
+      "name": "ops-scripts",
+      "path": "scripts/",
+      "version": "0.1.0"
+    },
+    {
+      "dependsOn": [],
+      "name": "system-tests",
+      "path": "tests/",
+      "version": "0.1.0"
+    },
+    {
+      "dependsOn": [],
+      "name": "docs",
+      "path": "docs/",
+      "version": "0.1.0"
+    }
+  ],
+  "releaseTagConvention": "v<version>",
+  "repo": "GameVerse Infrastructure",
+  "tagConvention": "<module>/v<version>",
+  "version": "0.1.0",
+  "versioning": "semver-per-module"
+}

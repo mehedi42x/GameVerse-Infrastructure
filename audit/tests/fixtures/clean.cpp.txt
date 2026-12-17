@@ -1,0 +1,4 @@
+// Clean fixture: RAII, no unsafe calls.
+#include <string>
+#include <vector>
+std::string greet() { std::vector<int> v{1,2,3}; return "hello"; }

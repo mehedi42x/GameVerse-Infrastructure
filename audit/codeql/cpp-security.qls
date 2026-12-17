@@ -1,0 +1,4 @@
+# CodeQL C++ security suite (used by audit workflows when CodeQL is available;
+# public-repo code scanning eligibility must be confirmed in GitHub settings)
+- queries: security-extended
+- queries: security-and-quality

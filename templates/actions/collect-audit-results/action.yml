@@ -1,0 +1,7 @@
+name: collect-audit-results
+description: Collect analyzer outputs
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: python3 audit/scripts/collect-results.py audit/reports > audit/reports/collected.json || true

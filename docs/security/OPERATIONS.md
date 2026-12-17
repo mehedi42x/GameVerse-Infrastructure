@@ -1,0 +1,2 @@
+# Operations
+Manual GitHub steps: branch protection (require audit-pr + security checks, Code Owners review), enable code scanning/SARIF upload if plan allows, confirm Actions minutes budget. Recommended .gitignore: audit/reports/latest/, audit/reports/audit.db, native/build*/. Cost control: incremental PR audits, scheduled deep audits, timeouts, retention limits, no production secrets in audit jobs, no self-hosted runners for untrusted code.

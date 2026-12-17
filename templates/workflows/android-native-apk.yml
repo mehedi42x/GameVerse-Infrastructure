@@ -1,0 +1,140 @@
+name: Android Native APK (Kotlin/NDK/Vulkan)
+
+# Side-by-side native build. This does NOT replace the shipping Capacitor
+# APK (.github/workflows/android-apk.yml, apk-latest release): the Kotlin
+# app keeps its .kotlin applicationId suffix, this workflow only uploads
+# a CI artifact, and nothing is published to players from here.
+# Migration sequence: docs/NATIVE_PACKAGE_MIGRATION.md.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "apps/android-kotlin/**"
+      - "apps/android/www/assets/**"
+      - "native/**"
+      - "packages/game-package/**"
+      - "scripts/convert-gvpkg.mjs"
+      - "games/farmverse/manifest.json"
+      - "games/farmverse/scene.json"
+      - "games/parkour-adventure/manifest.json"
+      - "games/parkour-adventure/scene.json"
+      - "games/egg-heist/manifest.json"
+      - "games/egg-heist/scene.json"
+      - ".github/workflows/android-native-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  # Converter: existing scene.json packages -> native .gvpkg v2, verified.
+  gvpkg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Converter tests (Farm / Parkour / Egg round-trip + tamper)
+        run: node --test packages/game-package/test/native-package.test.ts
+      - name: Convert all three games and round-trip verify each artifact
+        run: node scripts/convert-gvpkg.mjs --all --out-dir gvpkg-out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gameverse-gvpkg
+          path: gvpkg-out/*.gvpkg
+
+  # C++ reader/policy tests, including parsing a real converted package.
+  native-cpp:
+    runs-on: ubuntu-latest
+    needs: gvpkg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gameverse-gvpkg
+          path: gvpkg-out
+      - name: Build native engine + tests (CMake, C++20)
+        run: |
+          cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build native/build -j
+      - name: Run native tests
+        run: ctest --test-dir native/build --output-on-failure
+      - name: C++ reader verifies every converted package (cross-language)
+        run: |
+          for f in gvpkg-out/*.gvpkg; do
+            ./native/build/gv_gvpkg_tests "$f"
+          done
+      - name: Session loads real scenes/packages + Boy/Girl assets
+        run: |
+          ./native/build/gv_session_tests \
+            games/farmverse/scene.json \
+            games/parkour-adventure/scene.json \
+            apps/android/www/assets/boy-rigged.gvchar \
+            apps/android/www/assets/girl-rigged.gvchar \
+            gvpkg-out/*.gvpkg
+
+  # Kotlin/Compose shell + NDK/CMake native library (Vulkan probe).
+  android-native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          # Default is "tools platform-tools"; Google removed the legacy
+          # "tools" package from the SDK repository, so sdkmanager now
+          # fails with "Failed to find package 'tools'". Keep only
+          # platform-tools here; the next step installs the exact
+          # platform/build-tools/NDK/CMake this build targets.
+          packages: platform-tools
+
+      - name: Install platform, NDK (pinned) and CMake
+        run: |
+          sdkmanager --install \
+            "platforms;android-35" \
+            "build-tools;35.0.0" \
+            "ndk;26.1.10909125" \
+            "cmake;3.22.1"
+
+      - name: Bump versionCode per build (CI copy only, not committed)
+        working-directory: apps/android-kotlin
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re
+          p = pathlib.Path("app/build.gradle.kts")
+          s = p.read_text()
+          n = os.environ["RUN_NUMBER"]
+          s = re.sub(r"versionCode = \d+", f"versionCode = {n}", s)
+          s = re.sub(r'versionName = "[^"]*"', f'versionName = "0.1.{n}-native"', s)
+          p.write_text(s)
+          print([l.strip() for l in s.splitlines() if "version" in l.lower()])
+          PY
+
+      - name: Build native debug APK (Gradle + NDK/CMake, Vulkan enabled)
+        working-directory: apps/android-kotlin
+        run: gradle :app:assembleDebug --stacktrace
+
+      - name: Verify APK carries the native runtime for each ABI
+        run: |
+          APK=$(find apps/android-kotlin/app/build/outputs/apk/debug -name '*.apk' | head -1)
+          echo "APK: $APK"
+          unzip -l "$APK" | grep -E 'lib/(arm64-v8a|armeabi-v7a|x86_64)/libgv_runtime\.so'
+          unzip -l "$APK" | grep -E 'assets/(boy|girl)-rigged\.gvchar'
+          cp "$APK" GameVerse-native-debug.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GameVerse-native-debug-apk
+          path: GameVerse-native-debug.apk

@@ -1,0 +1,4 @@
+version: 1
+policy: cpp-security
+description: Unsafe C functions, shell exec, manual allocation and path handling are flagged by GV-CPP rules; high+ new findings block.
+blocking_min_severity: high

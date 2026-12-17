@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ToolManifest",
+  "type": "object",
+  "required": [
+    "name",
+    "version",
+    "source_repository",
+    "license"
+  ],
+  "properties": {
+    "name": {},
+    "version": {},
+    "source_repository": {},
+    "license": {}
+  }
+}

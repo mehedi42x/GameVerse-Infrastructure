@@ -1,0 +1,5 @@
+version: 1
+clang_tidy_config: .clang-tidy
+static_analyzer: scan-build via clang-tools in CI
+compilation_database: native/build/compile_commands.json
+note: Headers are analyzed through real translation units, never with fabricated flags.

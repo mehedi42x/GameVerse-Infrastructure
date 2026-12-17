@@ -1,0 +1,7 @@
+name: generate-audit-report
+description: Generate audit reports
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: python3 audit/scripts/run-audit.py --mode standard

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuditResult",
+  "type": "object",
+  "required": [
+    "run",
+    "jobs",
+    "gates",
+    "findings"
+  ],
+  "properties": {
+    "run": {},
+    "jobs": {},
+    "gates": {},
+    "findings": {}
+  }
+}

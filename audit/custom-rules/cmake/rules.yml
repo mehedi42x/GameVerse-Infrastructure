@@ -1,0 +1,5 @@
+version: 1
+area: cmake
+description: GV-CMAKE-001..003 (execute_process, file DOWNLOAD without hash, warning suppression).
+each_rule_has: [id, severity, explanation, detection, fixture, remediation, false_positive_guidance]
+fixtures: audit/tests/fixtures/

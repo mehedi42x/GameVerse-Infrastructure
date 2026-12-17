@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Cppcheck invoked in CI: cppcheck --enable=warning,performance,portability
+     --error-exitcode=1 --std=c++20 with native include dirs (security.yml).
+     This file records the approved configuration; inconclusive findings are
+     reported separately and do not gate. -->
+<cppcheck-config>
+  <std>c++20</std>
+  <enable>warning,performance,portability</enable>
+  <error-exitcode>1</error-exitcode>
+  <inconclusive-separate>true</inconclusive-separate>
+</cppcheck-config>

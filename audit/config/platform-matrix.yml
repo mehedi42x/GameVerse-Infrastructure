@@ -1,0 +1,14 @@
+version: 1
+platforms:
+  - ubuntu-latest
+  - android-arm64-via-ndk-ci
+compilers:
+  - gcc
+  - clang
+build_types:
+  - Debug
+  - Release
+sanitizers:
+  - address
+  - undefined
+  - thread-where-supported

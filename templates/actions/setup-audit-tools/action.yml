@@ -1,0 +1,7 @@
+name: setup-audit-tools
+description: Install audit analyzers (apt)
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: sudo apt-get update && sudo apt-get install -y clang-tidy cppcheck clang-tools

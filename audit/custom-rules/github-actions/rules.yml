@@ -1,0 +1,5 @@
+version: 1
+area: github-actions
+description: GV-WF-001..005 (pull_request_target, write-all, script injection, unpinned actions, curl|sh).
+each_rule_has: [id, severity, explanation, detection, fixture, remediation, false_positive_guidance]
+fixtures: audit/tests/fixtures/

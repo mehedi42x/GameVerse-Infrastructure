@@ -1,0 +1,4 @@
+# Approved suppressions. Every entry MUST expire and be renewed after review.
+# Format: fingerprint, analyzer_name, rule_id, file_path, justification,
+# approved_by, created_at, expires_at, review_status. Empty = none approved.
+suppressions: []

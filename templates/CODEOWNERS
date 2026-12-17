@@ -1,0 +1,9 @@
+# Security-critical paths require owner review (enable branch protection +
+# "Require review from Code Owners" in GitHub settings - manual step).
+/.github/workflows/ @mehedi42x
+/audit/ @mehedi42x
+/native/sandbox/ @mehedi42x
+/native/sdk/ @mehedi42x
+/backend/api-worker/src/ @mehedi42x
+/database/migrations/ @mehedi42x
+/SECURITY_AUDIT_README.md @mehedi42x
