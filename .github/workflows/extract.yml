@@ -9,7 +9,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           unzip -o archive.zip
-          rm archive.zip .github/workflows/extract.yml
+          rm archive.zip
+          git checkout -- .github/workflows/extract.yml
+          mkdir -p .github/workflows-pending
+          for f in .github/workflows/*; do if [ "$f" != ".github/workflows/extract.yml" ]; then mv "$f" .github/workflows-pending/; fi; done
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add -A
