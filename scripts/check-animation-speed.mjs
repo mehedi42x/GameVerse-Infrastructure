@@ -5,14 +5,14 @@
 import fs from "node:fs";
 import assert from "node:assert";
 
-const html = fs.readFileSync(new URL("../apps/android/www/index.html", import.meta.url), "utf8");
+const html = fs.readFileSync(new URL("../../Gameverse/apps/android/www/index.html", import.meta.url), "utf8");
 const m = html.match(/function gvAnimRate\(speed, pose\)\{[\s\S]*?\n\}/);
 assert(m, "gvAnimRate present");
 const gvAnimRate = new Function(m[0] + "; return gvAnimRate;")();
 assert(!html.includes("0.6 + speed * 1.35"), "old double-speed rate gone");
 assert((html.match(/gvAnimRate\(/g) || []).length >= 4, "local+remote use gvAnimRate");
 
-const buf = fs.readFileSync(new URL("../apps/android/www/assets/girl-rigged.bin", import.meta.url));
+const buf = fs.readFileSync(new URL("../../Gameverse/apps/android/www/assets/girl-rigged.bin", import.meta.url));
 const ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
 const hl = new DataView(ab).getUint32(8, true);
 const head = JSON.parse(new TextDecoder().decode(new Uint8Array(ab, 12, hl)));

@@ -1,5 +1,5 @@
 import fs from "node:fs";
-const html = fs.readFileSync(new URL("../apps/android/www/index.html", import.meta.url), "utf8");
+const html = fs.readFileSync(new URL("../../Gameverse/apps/android/www/index.html", import.meta.url), "utf8");
 const assert = (c, m) => { if (!c) throw new Error(m); };
 
 /* CSS: game buttons glow only, never scale on press; joystick untouched. */

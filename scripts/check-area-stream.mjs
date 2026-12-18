@@ -10,7 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const html = fs.readFileSync(path.join(root, "apps/android/www/index.html"), "utf8");
+const html = fs.readFileSync(path.join(root, "../Gameverse/apps/android/www/index.html"), "utf8");
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 
 const stats = { drawArrays: 0, bufferData: 0, bufferSubData: 0, bindBuffer: 0,
@@ -76,7 +76,7 @@ vm.createContext(sandbox);
 for (const s of scripts) vm.runInContext(s, sandbox, { filename: "index.html" });
 
 
-const scene = JSON.parse(fs.readFileSync(path.join(root,"games/parkour-adventure/scene.json"),"utf8"));
+const scene = JSON.parse(fs.readFileSync(path.join(root,"../Gameverse/games/parkour-adventure/scene.json"),"utf8"));
 sandbox.state.user={id:"u1",username:"Mehedi",characterType:"boy"};
 const ok=sandbox.startGame({id:"parkour",title:"Parkour Adventure",version:"1.1.1"},JSON.parse(JSON.stringify(scene)));
 const assert=(c,m)=>{if(!c)throw new Error(m)};

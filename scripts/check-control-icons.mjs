@@ -1,8 +1,8 @@
 import fs from "node:fs";
-const html=fs.readFileSync(new URL("../apps/android/www/index.html",import.meta.url),"utf8");
+const html=fs.readFileSync(new URL("../../Gameverse/apps/android/www/index.html",import.meta.url),"utf8");
 const assert=(c,m)=>{if(!c)throw new Error(m)};
 for(const n of ["joystick","run","sit","jump","lie"]){
-  const p=new URL(`../apps/android/www/assets/controls/${n}.webp`,import.meta.url);
+  const p=new URL(`../../Gameverse/apps/android/www/assets/controls/${n}.webp`,import.meta.url);
   assert(fs.existsSync(p)&&fs.statSync(p).size>5000,n+" asset");
   assert(html.includes(`assets/controls/${n}.webp`),n+" wired");
 }

@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const html = fs.readFileSync(path.join(root, "apps/android/www/index.html"), "utf8");
+const html = fs.readFileSync(path.join(root, "../Gameverse/apps/android/www/index.html"), "utf8");
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 function makeEl(id) {
   const el = { id: id || "", children: [], dataset: {},

@@ -19,7 +19,7 @@ function load(file) {
     weights: sec("weights", Uint8Array), idx: sec("idx", Uint16Array),
     ibm: sec("ibm", Float32Array), clips };
 }
-const d = load("../apps/android/www/assets/boy-rigged.gvchar");
+const d = load("../../Gameverse/apps/android/www/assets/boy-rigged.gvchar");
 const { head } = d;
 assert.equal(head.joints, 52);
 assert.equal(head.tris, 14765);

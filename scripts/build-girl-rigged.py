@@ -11,7 +11,7 @@ from PIL import Image
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
     "~/workspace/user/files/cartoon_character_finger_rig_and_animations_2_efou.zip")
-OUT = os.path.join(os.path.dirname(__file__), "..", "apps/android/www/assets")
+OUT = os.path.join(os.path.dirname(__file__), "..", "../Gameverse/apps/android/www/assets")
 FPS = 15
 # clip -> (file, start, end or None); sit is a seated loop segment
 CLIPS = {

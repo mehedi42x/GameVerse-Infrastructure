@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const html = readFileSync(join(root, "apps/android/www/index.html"), "utf8");
+const html = readFileSync(join(root, "../Gameverse/apps/android/www/index.html"), "utf8");
 const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)]
   .map((m) => m[1]);
 

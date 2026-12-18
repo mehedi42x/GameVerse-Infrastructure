@@ -37,7 +37,7 @@ CLIPSRC = sys.argv[2] if len(sys.argv) > 2 else os.path.expanduser(
 # "boy-rigged" (same 52 joint names, same clip source/conventions).
 PREFIX = sys.argv[3] if len(sys.argv) > 3 else "girl-rigged"
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-OUT = os.path.join(ROOT, "apps/android/www/assets")
+OUT = os.path.join(ROOT, "../Gameverse/apps/android/www/assets")
 
 # New Girl joint -> previous Girl joint (unmapped keep bind pose).
 # Spine maps to Spine01 so its world delta includes Waist+Spine01.

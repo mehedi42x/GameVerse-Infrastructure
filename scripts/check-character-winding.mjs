@@ -5,7 +5,7 @@
 // box/ring were outward and stayed visible.
 import fs from "node:fs";
 import assert from "node:assert";
-const html = fs.readFileSync(new URL("../apps/android/www/index.html", import.meta.url), "utf8");
+const html = fs.readFileSync(new URL("../../Gameverse/apps/android/www/index.html", import.meta.url), "utf8");
 const block = html.slice(html.indexOf("var _hexCache"), html.indexOf("function joint(pivot"));
 const fn = new Function(block + `return {setCT,cSphere,cSeg,cCap,cCapsule,cFrustum,cBox,cRing,cCone,hexCol,
   get dyn(){return {data:dynData,n:dynN}}, setDyn(v){dynMode=v}, reset(){dynN=0}};`);
