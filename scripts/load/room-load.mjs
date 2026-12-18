@@ -96,7 +96,7 @@ function rng(seed) {
 async function loadRoomCore() {
   try {
     return await import(new URL(
-      "../../backend/api-worker/src/room.ts", import.meta.url));
+      "../../../GameVerse-Backend/backend/api-worker/src/room.ts", import.meta.url));
   } catch (e) {
     throw new Error(
       "Could not import backend/api-worker/src/room.ts. Local mode needs " +

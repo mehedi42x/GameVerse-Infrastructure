@@ -746,8 +746,7 @@ const scene = {
 const compact = JSON.stringify(scene);
 if (Buffer.byteLength(compact) > 1900000)
   throw new Error("scene too big: " + Buffer.byteLength(compact));
-const outDir = join(dirname(fileURLToPath(import.meta.url)), "..",
-  "games", "parkour-adventure");
+const outDir = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "Gameverse", "games", "parkour-adventure");
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "scene.json"), compact + "\n");
 const coins = objects.filter((o) => o.type === "coin").length;

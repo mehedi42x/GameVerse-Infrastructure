@@ -1,10 +1,10 @@
 import fs from "fs";
-const html=fs.readFileSync("apps/android/www/index.html","utf8");
+const html=fs.readFileSync("../Gameverse/apps/android/www/index.html","utf8");
 function extract(name){const i=html.indexOf("function "+name+"(");let d=0,j=html.indexOf("{",i);for(let k=j;k<html.length;k++){if(html[k]==="{")d++;if(html[k]==="}"){d--;if(!d)return html.slice(i,k+1);}}throw name;}
 const src=["gvNum","gvLegacyVal","gvLabel","growCount","growPoint","growNormConfig","growEmptyCell","growLevel","growEffectiveLevel","growSyncLevel","growNormState","growCellGroups","growNextCellGroup","growBuyCell","growCellUnlocked"].map(n=>{try{return extract(n)}catch(e){return ""}}).join("\n");
 eval(src+";globalThis.__={growNormConfig,growNormState,growCellGroups,growNextCellGroup,growBuyCell,growCellUnlocked};");
 const {growNormConfig,growNormState,growCellGroups,growNextCellGroup,growBuyCell}=globalThis.__;
-const live=JSON.parse(fs.readFileSync("games/farmverse/scene.json","utf8"));
+const live=JSON.parse(fs.readFileSync("../Gameverse/games/farmverse/scene.json","utf8"));
 live.systems.growGrid.cells.forEach(p=>{delete p.group;delete p.groupPrice;}); // simulate live v2.9.1 stripped package
 const cfg=growNormConfig(live.systems.growGrid,[]);
 console.log("derived groups parcel0:",growCellGroups(cfg,null,0).map(g=>g.group+":"+g.count+"/"+g.unlockedCount+"@"+g.price).join(" "));

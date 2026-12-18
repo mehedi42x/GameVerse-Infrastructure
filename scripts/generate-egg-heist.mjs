@@ -49,7 +49,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const outDir = join(root, "games", "egg-heist");
+const outDir = join(root, "..", "Gameverse", "games", "egg-heist");
 
 let seed = 0x5eed1234;
 const rand = () => {

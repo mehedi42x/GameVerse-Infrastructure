@@ -4,7 +4,7 @@
  * and verify/inspect native packages. Node >= 22 type-stripping imports
  * the .ts source directly, same as scripts/build-farmverse-cpp.mjs.
  *
- *   node scripts/convert-gvpkg.mjs --game games/farmverse --out /tmp/farmverse.gvpkg
+ *   node scripts/convert-gvpkg.mjs --game ../Gameverse/games/farmverse --out /tmp/farmverse.gvpkg
  *   node scripts/convert-gvpkg.mjs --all --out-dir /tmp/gvpkg
  *   node scripts/convert-gvpkg.mjs --verify /tmp/farmverse.gvpkg
  *   node scripts/convert-gvpkg.mjs --inspect /tmp/farmverse.gvpkg
@@ -18,9 +18,9 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { basename, join } from "node:path";
 import {
   convertScenePackage, parseNativePackage, isNativePackage,
-} from "../packages/game-package/src/native.ts";
+} from "../../GameVerse-Backend/packages/game-package/src/native.ts";
 
-const KNOWN_GAMES = ["games/farmverse", "games/parkour-adventure", "games/egg-heist"];
+const KNOWN_GAMES = ["../Gameverse/games/farmverse", "../Gameverse/games/parkour-adventure", "../Gameverse/games/egg-heist"];
 const EXTRA_CANDIDATES = ["thumbnail.webp", "thumbnail.png", "thumbnail.jpg"];
 
 function arg(name) {

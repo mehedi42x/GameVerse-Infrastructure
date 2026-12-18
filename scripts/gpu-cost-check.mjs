@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const file = process.argv[2]
-  || path.join(root, "apps/android/www/index.html");
+  || path.join(root, "../Gameverse/apps/android/www/index.html");
 const html = fs.readFileSync(file, "utf8");
 
 // Main fragment shader: from initGL's fs assembly to gl_FragColor line.

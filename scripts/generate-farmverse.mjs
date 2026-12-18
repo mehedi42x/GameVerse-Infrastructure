@@ -767,8 +767,7 @@ for (const p of plots) for (const pl of platforms) {
       && Math.abs(0.3 - (pl.y + pl.h)) < 0.05)
     throw new Error(`plot ${p.id} top coplanar with platform`);
 }
-const out = join(dirname(fileURLToPath(import.meta.url)), "..",
-  "games", "farmverse", "scene.json");
+const out = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "Gameverse", "games", "farmverse", "scene.json");
 writeFileSync(out, JSON.stringify(scene, null, 1) + "\n");
 console.log(JSON.stringify({
   game: "FarmVerse", version: "2.9.3", multiplayer: true,

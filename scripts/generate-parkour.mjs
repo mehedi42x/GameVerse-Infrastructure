@@ -155,7 +155,7 @@ for (const cp of checkpoints) {
 }
 
 const bytes = Buffer.byteLength(JSON.stringify(scene));
-const out = join(dirname(fileURLToPath(import.meta.url)), "..", "games", "parkour", "scene.json");
+const out = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "Gameverse", "games", "parkour", "scene.json");
 writeFileSync(out, JSON.stringify(scene, null, 1) + "\n");
 console.log(JSON.stringify({
   format: "3d",

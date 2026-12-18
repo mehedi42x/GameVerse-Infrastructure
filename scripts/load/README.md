@@ -11,7 +11,8 @@ node scripts/load/room-load.mjs --players 2 --seconds 1  # quick dry run
 node scripts/load/room-load.mjs --players 50 --seconds 30 --spread 200
 ```
 
-Drives the real `RoomCore` from `backend/api-worker/src/room.ts` in one
+Drives the real `RoomCore` from `../GameVerse-Backend/backend/api-worker/src/room.ts`
+(sibling split-repo layout, see `../README.md`) in one
 Node process: simulated players join one room, move at 20 Hz under the
 protected sprint speed (through the real 24-byte binary codec), and the
 room builds interest-managed snapshots at 20 Hz. Output is one JSON line
