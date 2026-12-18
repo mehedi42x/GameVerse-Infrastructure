@@ -1,6 +1,8 @@
 # tests/performance
 
-Phase 6 in-process room load **simulation** (`room-load.test.ts`).
+In-process room load **simulation** (`room-load.test.ts`; imports
+resolve to the sibling `../GameVerse-Backend/...`, see
+`../../scripts/README.md`). Run: `node --test tests/performance/room-load.test.ts`.
 
 What it does: drives the pure `Room` class with 10 / 25 / 50 simulated
 players at 20 ticks/sec for 60 ticks, every player moving every tick (worst

@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-// Phase 14-16 QA: FarmVerse v2.4.0 (scene format v4) compatibility.
+// FarmVerse (scene format v4) compatibility, sibling split-repo layout.
 // Wraps scripts/check-farmverse-compat.mjs so `npm test` covers the
 // manifest/scene/save-key/economy agreement, plus a negative case
 // proving the checker actually fails on a broken package.
@@ -22,23 +22,22 @@ function run(extra: string[] = []): { code: number; out: string } {
   }
 }
 
-test("farmverse compat: shipped v2.4.0 package passes", () => {
+test("farmverse compat: shipped package passes", () => {
   const { code, out } = run();
   assert.equal(code, 0, out);
-  assert.match(out, /60 plots/);
-  assert.match(out, /worst-case farm save under backend cap/);
+  assert.match(out, /600 cells total/);
+  assert.match(out, /worst-case grow save under backend cap/);
   assert.doesNotMatch(out, /^FAIL/m);
 });
 
-test("farmverse compat: checker fails when a land loses a plot", () => {
+test("farmverse compat: checker fails when a parcel loses a cell", () => {
   const scene = JSON.parse(
-    readFileSync(join(root, "games/farmverse/scene.json"), "utf8"));
-  scene.farming.plots = scene.farming.plots.filter(
-    (p: any) => p.id !== "land0-plot-60");
+    readFileSync(join(root, "../Gameverse/games/farmverse/scene.json"), "utf8"));
+  scene.systems.growGrid.cells = scene.systems.growGrid.cells.slice(1);
   const dir = mkdtempSync(join(tmpdir(), "farmverse-compat-"));
   const broken = join(dir, "scene.json");
   writeFileSync(broken, JSON.stringify(scene));
   const { code, out } = run(["--scene", broken]);
   assert.equal(code, 1, out);
-  assert.match(out, /^FAIL land 0: 60 plots/m);
+  assert.match(out, /^FAIL 600 cells total/m);
 });

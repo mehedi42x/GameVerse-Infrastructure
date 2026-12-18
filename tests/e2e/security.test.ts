@@ -12,18 +12,18 @@ import assert from "node:assert/strict";
 import {
   validateManifest, validateMovement, validateEmail, validateUsername,
   validatePassword, validateGameTitle, type GameManifest,
-} from "../../packages/shared-types/src/index.ts";
+} from "../../../GameVerse-Backend/packages/shared-types/src/index.ts";
 import {
   GameSdk, ProtectedOperationError, validateScript,
-} from "../../packages/game-sdk/src/index.ts";
-import { buildPackage, parsePackage } from "../../packages/game-package/src/index.ts";
-import { transitionVersion } from "../../backend/queue-consumers/src/index.ts";
-import { signTicket, verifyTicket } from "../../backend/multiplayer-worker/src/index.ts";
-import { ChatSafetyService, escapeHtml } from "../../backend/voice-service/src/chat-safety.ts";
+} from "../../../GameVerse-Backend/packages/game-sdk/src/index.ts";
+import { buildPackage, parsePackage } from "../../../GameVerse-Backend/packages/game-package/src/index.ts";
+import { transitionVersion } from "../../../GameVerse-Backend/backend/queue-consumers/src/index.ts";
+import { signTicket, verifyTicket } from "../../../GameVerse-Backend/backend/multiplayer-worker/src/index.ts";
+import { ChatSafetyService, escapeHtml } from "../../../GameVerse-Backend/backend/voice-service/src/chat-safety.ts";
 import {
   AdminService, AuthorizationError,
   type Actor, type AdminStore, type AdminUser, type AuditEntry,
-} from "../../apps/admin/src/admin-service.ts";
+} from "../../../GameVerse-Backend/apps/admin/src/admin-service.ts";
 
 /** Minimal in-memory AdminStore fake — tests only. */
 class FakeAdminStore implements AdminStore {

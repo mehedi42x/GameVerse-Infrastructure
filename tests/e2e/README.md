@@ -13,6 +13,8 @@ revocation, and a logic flow: register-shaped validation -> developer ->
 draft -> build/validate package -> publish state machine -> admin approve ->
 discovery shows only published -> room ticket -> legal movement accepted.
 
+Sibling layout required (imports resolve to `../GameVerse-Backend/...`;
+see `../../scripts/README.md`).
 Run: `node --test tests/e2e/security.test.ts`
 Typecheck: `tsc -p tests/e2e/tsconfig.json`
 
