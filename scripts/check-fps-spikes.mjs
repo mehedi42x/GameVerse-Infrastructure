@@ -1,7 +1,7 @@
 // FPS spike regression check: periodic main-thread/GPU stall sources
 // that caused 40-50 -> 12-13 FPS drops on Samsung M12 must stay fixed.
 import fs from "node:fs"; import assert from "node:assert";
-const html = fs.readFileSync(new URL("../apps/android/www/index.html", import.meta.url), "utf8");
+const html = fs.readFileSync(new URL("../../Gameverse/apps/android/www/index.html", import.meta.url), "utf8");
 assert(/GV_BUILD = "2026-12-1[67] [a-z0-9-]+"/.test(html), "build stamp");
 assert(!html.includes("new Float32Array(1 << 19), n:0"), "grow chunk 2MB alloc pooled");
 assert(html.includes("_growJobData"), "grow job buffer pooled");

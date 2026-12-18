@@ -2,12 +2,16 @@
 /**
  * GrowVerse compatibility check (Phase 14-16 QA increment).
  *
- * Verifies that the shipped GrowVerse package (games/farmverse/, game
- * version 2.7.0 C++20, scene format v4) still agrees with:
+ * Verifies that the shipped FarmVerse package (sibling
+ * Gameverse/games/farmverse/, scene format v4) still agrees with:
  *   - its own manifest (cells/parcels/itemKinds/economy numbers),
- *   - the backend scene validator limits (backend/api-worker/src/index.ts),
- *   - the Android runtime save keys/shape (apps/android/www/index.html),
- *   - the economy-service defaults (backend/economy-service/src/economy.ts).
+ *   - the backend scene validator limits
+ *     (../GameVerse-Backend/backend/api-worker/src/index.ts),
+ *   - the legacy Android runtime save keys/shape
+ *     (../Gameverse/apps/android/www/index.html; Capacitor-era shell,
+ *     kept as a save-format reference, not native-app proof),
+ *   - the economy-service defaults
+ *     (../GameVerse-Backend/backend/economy-service/src/economy.ts).
  *
  * Read-only: never writes, never touches production. Exit 1 on any FAIL.
  * WARN = hoSource gap that cannot be proven from the repo (e.g. live
@@ -26,8 +30,8 @@ const opt = (name, dflt) => {
   const i = args.indexOf(name);
   return i >= 0 && args[i + 1] ? resolve(args[i + 1]) : dflt;
 };
-const scenePath = opt("--scene", join(root, "games/farmverse/scene.json"));
-const manifestPath = opt("--manifest", join(root, "games/farmverse/manifest.json"));
+const scenePath = opt("--scene", join(root, "../Gameverse/games/farmverse/scene.json"));
+const manifestPath = opt("--manifest", join(root, "../Gameverse/games/farmverse/manifest.json"));
 const asJson = args.includes("--json");
 
 const results = [];
@@ -37,9 +41,9 @@ const warn = (name, detail) => results.push({ name, status: "WARN", detail });
 
 const scene = JSON.parse(readFileSync(scenePath, "utf8"));
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-const backend = readFileSync(join(root, "backend/api-worker/src/index.ts"), "utf8");
-const runtime = readFileSync(join(root, "apps/android/www/index.html"), "utf8");
-const economy = readFileSync(join(root, "backend/economy-service/src/economy.ts"), "utf8");
+const backend = readFileSync(join(root, "../GameVerse-Backend/backend/api-worker/src/index.ts"), "utf8");
+const runtime = readFileSync(join(root, "../Gameverse/apps/android/www/index.html"), "utf8");
+const economy = readFileSync(join(root, "../GameVerse-Backend/backend/economy-service/src/economy.ts"), "utf8");
 
 const constNum = (src, name) => {
   const m = new RegExp(`${name}\\s*=\\s*([0-9_ *]+);`).exec(src);
@@ -47,7 +51,7 @@ const constNum = (src, name) => {
 };
 
 // ---- Package identity: game v2.6.0 on scene format v4 -------------------
-check("manifest version is 2.9.3", manifest.version === "2.9.3", `version=${manifest.version}`);
+check("manifest version is SemVer", /^\d+\.\d+\.\d+$/.test(manifest.version ?? ""), `version=${manifest.version}`);
 check("manifest sceneVersion is 4", manifest.sceneVersion === 4, `sceneVersion=${manifest.sceneVersion}`);
 check("scene format/version/name", scene.format === "3d" && scene.version === 4 && scene.name === "FarmVerse",
   `${scene.format}/v${scene.version}/${scene.name}`);

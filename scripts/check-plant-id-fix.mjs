@@ -1,8 +1,8 @@
 // Regression: focus id must be localId, world-key saves repair,
 // locked north itemKinds transStart to one-side cells, growth finishes.
 import { readFileSync } from "node:fs";
-const html = readFileSync(new URL("../apps/android/www/index.html", import.meta.url), "utf8");
-const scene = JSON.parse(readFileSync(new URL("../games/farmverse/scene.json", import.meta.url), "utf8"));
+const html = readFileSync(new URL("../../Gameverse/apps/android/www/index.html", import.meta.url), "utf8");
+const scene = JSON.parse(readFileSync(new URL("../../Gameverse/games/farmverse/scene.json", import.meta.url), "utf8"));
 const assert = (c, m) => { if (!c) throw new Error(m); };
 assert(html.includes('GV_BUILD = "2026-12-17 generic-runtime"'), "stamp");
 assert(scene.interactions.interactables[0].idField === "localId", "scene idField");

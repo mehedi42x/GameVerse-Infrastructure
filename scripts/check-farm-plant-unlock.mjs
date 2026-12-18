@@ -5,10 +5,10 @@ import fs from "node:fs";
 import assert from "node:assert";
 
 const root = new URL("../", import.meta.url);
-const html = fs.readFileSync(new URL("apps/android/www/index.html", root), "utf8");
+const html = fs.readFileSync(new URL("../Gameverse/apps/android/www/index.html", root), "utf8");
 const scene = JSON.parse(fs.readFileSync(
-  new URL("games/farmverse/scene.json", root), "utf8"));
-const cpp = fs.readFileSync(new URL("games/farmverse/farmverse.cpp", root), "utf8");
+  new URL("../Gameverse/games/farmverse/scene.json", root), "utf8"));
+const cpp = fs.readFileSync(new URL("../Gameverse/games/farmverse/farmverse.cpp", root), "utf8");
 
 // Root cause: grow chunk job must not reset every frame.
 assert(/scene !== scene\) \{\n    \/\* Pooled/.test(html),

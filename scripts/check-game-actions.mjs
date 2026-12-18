@@ -1,7 +1,7 @@
 // Game-declared focus/actions: app generic engine, GrowVerse scene declares.
 import { readFileSync } from "node:fs";
-const html = readFileSync(new URL("../apps/android/www/index.html", import.meta.url), "utf8");
-const scene = JSON.parse(readFileSync(new URL("../games/farmverse/scene.json", import.meta.url), "utf8"));
+const html = readFileSync(new URL("../../Gameverse/apps/android/www/index.html", import.meta.url), "utf8");
+const scene = JSON.parse(readFileSync(new URL("../../Gameverse/games/farmverse/scene.json", import.meta.url), "utf8"));
 const assert = (c, m) => { if (!c) throw new Error(m); };
 // App has no grow-specific focus concept: no hardcoded radii/store list.
 for (const gone of ["d <= 2.8", "pd <= 3.2", '["shop", growCfg.shop]',

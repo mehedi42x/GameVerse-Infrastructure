@@ -6,7 +6,7 @@ const read = (p) => fs.readFileSync(root + p, "utf8");
 let fail = 0;
 const ok = (c, m) => { console.log((c ? "ok " : "FAIL ") + m); if (!c) fail++; };
 
-const scene = JSON.parse(read("games/egg-heist/scene.json"));
+const scene = JSON.parse(read("../Gameverse/games/egg-heist/scene.json"));
 const e = scene.systems.carryQuest;
 ok(e && e.enabled, "scene.systems.carryQuest enabled");
 ok(e.zones.length === 4, "4 carry zones + hub");
@@ -20,14 +20,14 @@ ok(e.agents.every((g) => ids.has(e.labels.objectPrefixes.agent + g.id)), "every 
 ok(scene.objects.length < 2500, `objects ${scene.objects.length} < 2500`);
 ok(!JSON.stringify(e).includes('"speed":'), "no protected speed key in carryQuest block");
 
-const app = read("apps/android/www/index.html");
+const app = read("../Gameverse/apps/android/www/index.html");
 for (const hook of ["carryInit();", "carryStep(dt);", "carrySpeedMul()",
   "gvSystemSave(prev,\"carryQuest\",carryCfg,carryState)", "carryOpenPanel", "carryAgentStep", "carryCaught"])
   ok(app.includes(hook), "app hook " + hook);
-const studio = read("apps/website/src/studio.tsx");
+const studio = read("../GameVerse-Web/apps/website/src/studio.tsx");
 ok(studio.includes("normalizeCarryQuest(sys.carryQuest"), "studio preserves carryQuest");
 ok(studio.includes("...(carryQuest ? { carryQuest } : {})"), "studio serializes carryQuest");
-const backend = read("backend/api-worker/src/index.ts");
+const backend = read("../GameVerse-Backend/backend/api-worker/src/index.ts");
 ok(backend.includes("validateCarryQuest(systems.carryQuest"), "backend validates carryQuest");
 
 // Pure simulation extracted from app markers.

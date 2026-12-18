@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 const assert = (c, m) => { if (!c) throw new Error(m); };
-const app = read("apps/android/www/index.html");
+const app = read("../Gameverse/apps/android/www/index.html");
 
 // Proof grep: no named game / genre concept words in the app shell.
 // ("guard" remains only as a generic AI behavior name.)
@@ -38,9 +38,9 @@ const R = new Function("gvNum", pure + `; return {
 
 // Existing games: declarations live in packages, formulas evaluate.
 const existing = [
-  ["games/farmverse/scene.json", "growGrid", 6],
-  ["games/egg-heist/scene.json", "carryQuest", 20],
-  ["games/parkour-adventure/scene.json", null, 20],
+  ["../Gameverse/games/farmverse/scene.json", "growGrid", 6],
+  ["../Gameverse/games/egg-heist/scene.json", "carryQuest", 20],
+  ["../Gameverse/games/parkour-adventure/scene.json", null, 20],
 ];
 for (const [file, system, maxPlayers] of existing) {
   const scene = JSON.parse(read(file));
@@ -58,7 +58,7 @@ for (const [file, system, maxPlayers] of existing) {
   assert(R.gvRtNetworkSnapshot(st), file + " network snapshot");
 }
 {
-  const egg = JSON.parse(read("games/egg-heist/scene.json"));
+  const egg = JSON.parse(read("../Gameverse/games/egg-heist/scene.json"));
   const st = R.gvRtCreate(egg.runtime, null, {});
   st.variables._args = { penalty: 0.5, carryLevel: 0 };
   assert(R.gvRtFormula(st, "carryMultiplier", {}) === 0.5,
@@ -66,7 +66,7 @@ for (const [file, system, maxPlayers] of existing) {
   st.variables._args = { baseCost: 100, growth: 1.6, level: 3 };
   assert(R.gvRtFormula(st, "upgradeCost", {}) === 410,
     "package upgrade formula");
-  const farm = JSON.parse(read("games/farmverse/scene.json"));
+  const farm = JSON.parse(read("../Gameverse/games/farmverse/scene.json"));
   const fst = R.gvRtCreate(farm.runtime, null, {});
   fst.variables._args = { elapsedMs: 5000, boosted: 0, dryMs: 0,
     boostedElapsedMs: 0, totalMs: 10000 };
@@ -285,7 +285,7 @@ assert(R.gvRtApplyNetwork(remote, snap, "player-2"), "network apply");
 assert(remote.byId["player-2:cart"], "remote entity replicated");
 
 // Synthetic genre fixtures, when present, must run through runtime.
-const fixtureDir = path.join(root, "games/runtime-fixtures");
+const fixtureDir = path.join(root, "../Gameverse/games/runtime-fixtures");
 let fixtureCount = 0;
 if (fs.existsSync(fixtureDir)) {
   for (const file of fs.readdirSync(fixtureDir).filter((f) => f.endsWith(".json"))) {
@@ -308,7 +308,7 @@ if (fs.existsSync(fixtureDir)) {
 
 // Backend validator must accept every fixture + existing game scene.
 const { validateScene } = await import(
-  "../backend/api-worker/src/index.ts");
+  "../../GameVerse-Backend/backend/api-worker/src/index.ts");
 for (const file of fs.readdirSync(fixtureDir).filter((f) => f.endsWith(".json"))) {
   const scene = JSON.parse(fs.readFileSync(path.join(fixtureDir, file), "utf8"));
   assert(validateScene(scene) === null,

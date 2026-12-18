@@ -1,5 +1,5 @@
 import fs from "node:fs";
-const s = fs.readFileSync(new URL("../apps/android/www/index.html", import.meta.url), "utf8");
+const s = fs.readFileSync(new URL("../../Gameverse/apps/android/www/index.html", import.meta.url), "utf8");
 const need = [
   "growState.placeableInv[def.id]", 'kind:"placeable"', "✿ Place",
   "growPlaceableFrontPoint", "growPlaceablePlacement", "Math.sin(yaw) * 2.4",

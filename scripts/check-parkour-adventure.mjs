@@ -1,9 +1,9 @@
 // Parkour Adventure: scene + generic runtime mechanics proof.
 // Run: node scripts/check-parkour-adventure.mjs
 import { readFileSync } from "node:fs";
-const html = readFileSync(new URL("../apps/android/www/index.html", import.meta.url), "utf8");
+const html = readFileSync(new URL("../../Gameverse/apps/android/www/index.html", import.meta.url), "utf8");
 const scene = JSON.parse(readFileSync(
-  new URL("../games/parkour-adventure/scene.json", import.meta.url), "utf8"));
+  new URL("../../Gameverse/games/parkour-adventure/scene.json", import.meta.url), "utf8"));
 const assert = (c, m) => { if (!c) throw new Error(m); };
 
 assert(html.includes('"2026-12-17 generic-runtime"'), "build stamp");
@@ -150,7 +150,7 @@ console.log("parkour chunk-cap regression agents OK");
 
 // v1.2 trap knockback + Studio-strip regression: Studio used to drop
 // kill/spring/swing/hammer/spike on publish (pass-through traps).
-const studio = readFileSync(new URL("../apps/website/src/studio.tsx", import.meta.url), "utf8");
+const studio = readFileSync(new URL("../../GameVerse-Web/apps/website/src/studio.tsx", import.meta.url), "utf8");
 for (const needle of ['"island" | "spike" | "hammer"', '"swing"',
     '"kill" | "spring" | "knockback"', "cycle?:", "crumble?: boolean",
     "phase?: number; amplitude?: number"])
