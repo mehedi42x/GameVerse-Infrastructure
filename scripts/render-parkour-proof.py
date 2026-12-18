@@ -8,8 +8,8 @@ import json, math, os
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-scene = json.load(open(os.path.join(ROOT, "games/parkour-adventure/scene.json")))
-OUT = os.path.join(ROOT, "games/parkour-adventure/proof")
+scene = json.load(open(os.path.join(ROOT, "../Gameverse/games/parkour-adventure/scene.json")))
+OUT = os.path.join(ROOT, "../Gameverse/games/parkour-adventure/proof")
 os.makedirs(OUT, exist_ok=True)
 
 def rgb(hexs, shade=1.0):
@@ -183,10 +183,10 @@ for name, foc, fw, title in views:
     render((foc["x"], foc["y"], foc["z"]), fw, title, os.path.join(OUT, name))
 # thumbnail: stage 1 view, no title bar crop
 render((spawn["x"], spawn["y"], spawn["z"]), fwd(spawn, cps[0]),
-       "Parkour Adventure", os.path.join(ROOT, "games/parkour-adventure/thumbnail.png"),
+       "Parkour Adventure", os.path.join(ROOT, "../Gameverse/games/parkour-adventure/thumbnail.png"),
        W=1280, H=720, scale=14.5, radius=70)
-thumb = Image.open(os.path.join(ROOT, "games/parkour-adventure/thumbnail.png"))
-thumb.save(os.path.join(ROOT, "games/parkour-adventure/thumbnail.webp"),
+thumb = Image.open(os.path.join(ROOT, "../Gameverse/games/parkour-adventure/thumbnail.png"))
+thumb.save(os.path.join(ROOT, "../Gameverse/games/parkour-adventure/thumbnail.webp"),
            quality=88)
 print("thumbnail.webp", os.path.getsize(
-    os.path.join(ROOT, "games/parkour-adventure/thumbnail.webp")))
+    os.path.join(ROOT, "../Gameverse/games/parkour-adventure/thumbnail.webp")))

@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import assert from "node:assert";
 
-const html = fs.readFileSync(new URL("../apps/android/www/index.html", import.meta.url), "utf8");
+const html = fs.readFileSync(new URL("../../Gameverse/apps/android/www/index.html", import.meta.url), "utf8");
 const start = html.indexOf("function makeRig(");
 const end = html.indexOf("function drawCharacter(remote){");
 assert(start > 0 && end > start, "girl runtime block present");
@@ -13,7 +13,7 @@ assert(html.includes("drawRigged(girlRig, mvp") && html.includes("drawRigged(boy
 assert(html.includes("queueRigged(_rig,"), "queue wired");
 assert(html.includes("boy-rigged.bin"), "boy asset wired");
 
-const buf = fs.readFileSync(new URL("../apps/android/www/assets/girl-rigged.gvchar", import.meta.url));
+const buf = fs.readFileSync(new URL("../../Gameverse/apps/android/www/assets/girl-rigged.gvchar", import.meta.url));
 const ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
 const hl = new DataView(ab).getUint32(8, true);
 const head = JSON.parse(new TextDecoder().decode(new Uint8Array(ab, 12, hl)));
@@ -22,7 +22,7 @@ assert.equal(head.tris, 15222);
 for (const clip of ["idle", "walk", "run", "sit", "prone", "crawl"])
   assert(head.clips[clip]?.frames > 10, clip + " clip");
 assert(head.names.includes("LeftHandIndex3") && head.names.includes("RightHandPinky3"), "finger joints kept");
-const tex = fs.statSync(new URL("../apps/android/www/assets/girl-rigged.webp", import.meta.url));
+const tex = fs.statSync(new URL("../../Gameverse/apps/android/www/assets/girl-rigged.webp", import.meta.url));
 assert(tex.size > 50000 && tex.size < 400000, "texture size sane: " + tex.size);
 
 // Eval pose code with stubs; loadGirlRig/fetch not exercised.
@@ -65,7 +65,7 @@ console.log("girl-rigged: all pose cases finite, tris", head.tris,
 
 // Boy: lowpoly source retargeted from previous Girl clips (52 joints,
 // same skeleton as new Girl).
-const bbuf = fs.readFileSync(new URL("../apps/android/www/assets/boy-rigged.bin", import.meta.url));
+const bbuf = fs.readFileSync(new URL("../../Gameverse/apps/android/www/assets/boy-rigged.bin", import.meta.url));
 const bab = bbuf.buffer.slice(bbuf.byteOffset, bbuf.byteOffset + bbuf.byteLength);
 const bhl = new DataView(bab).getUint32(8, true);
 const bhead = JSON.parse(new TextDecoder().decode(new Uint8Array(bab, 12, bhl)));
@@ -97,6 +97,6 @@ for (const [name, speed, grounded, sitT, lieT] of cases) {
   boyRig.queue.length = 0; boyRig.queueN = 0;
   console.log("boy", name, "OK");
 }
-const btex = fs.statSync(new URL("../apps/android/www/assets/boy-rigged.webp", import.meta.url));
+const btex = fs.statSync(new URL("../../Gameverse/apps/android/www/assets/boy-rigged.webp", import.meta.url));
 console.log("boy-rigged: all pose cases finite, tris", bhead.tris,
             "asset", bbuf.length, "texture", btex.size);
