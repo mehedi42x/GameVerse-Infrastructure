@@ -9,8 +9,8 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { Room, type RoomConnection } from "../../backend/room-durable-object/src/index.ts";
-import { PLATFORM } from "../../packages/shared-types/src/index.ts";
+import { Room, type RoomConnection } from "../../../GameVerse-Backend/backend/room-durable-object/src/index.ts";
+import { PLATFORM } from "../../../GameVerse-Backend/packages/shared-types/src/index.ts";
 
 interface SimResult {
   players: number;
