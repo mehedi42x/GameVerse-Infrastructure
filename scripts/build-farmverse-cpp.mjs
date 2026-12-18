@@ -30,10 +30,10 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { compileCpp, runC } from "../backend/api-worker/src/clogic.ts";
+import { compileCpp, runC } from "../../GameVerse-Backend/backend/api-worker/src/clogic.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const farmDir = join(root, "games/farmverse");
+const farmDir = join(root, "../Gameverse/games/farmverse");
 const VERSION = "2.6.0";
 const noWrite = process.argv.includes("--no-write");
 

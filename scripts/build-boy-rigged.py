@@ -24,7 +24,7 @@ from PIL import Image
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
     "~/workspace/user/files/anime_character_finger_rigged_static_1_ym5a.bin")
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-OUT = os.path.join(ROOT, "apps/android/www/assets")
+OUT = os.path.join(ROOT, "../Gameverse/apps/android/www/assets")
 GIRL = os.path.join(OUT, "girl-rigged.bin")
 
 # Boy joint -> Girl joint (unmapped Boy joints keep bind pose)
