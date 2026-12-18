@@ -3,6 +3,11 @@
 Per-module entries; tag `<module>/v<version>` (see docs/VERSIONING.md).
 
 ## Unreleased
+- scripts/tests now resolve sibling split repos
+  (GameVerse-Backend/-Web, Gameverse/games) instead of monorepo-relative
+  paths; legacy Capacitor-era checks documented as not native proof.
+  FarmVerse compat checker/test updated to current scene shape.
+  README cutover status corrected.
 
 ## v0.1.0 — 2026-12-17 (initial extraction)
 - workflow-templates/v0.1.0, action-templates/v0.1.0 — monorepo
