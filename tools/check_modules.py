@@ -14,7 +14,7 @@ header version checks) instead.
 """
 import json, pathlib, re, sys
 root = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent
-manifest = json.loads((root / "modules.json").read_text())
+manifest = json.loads((root / "modules.json").read_text(encoding="utf-8"))
 mods = {m["name"]: m for m in manifest["modules"]}
 errors = []
 if len(mods) != len(manifest["modules"]):
@@ -28,7 +28,7 @@ for m in manifest["modules"]:
         errors.append(f"{m['name']}: path {m['path']} does not exist")
 pkg = root / "package.json"
 if pkg.exists() and manifest.get("version"):
-    v = json.loads(pkg.read_text()).get("version")
+    v = json.loads(pkg.read_text(encoding="utf-8")).get("version")
     if v != manifest["version"]:
         errors.append(f"package.json version {v} != modules.json {manifest['version']}")
 visiting, done = set(), set()
